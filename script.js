@@ -1,8 +1,16 @@
 const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
+const navMenu = document.getElementById("navMenu");
 
 menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
+  menuBtn.classList.toggle("active");
+  navMenu.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-menu a").forEach((link) => {
+  link.addEventListener("click", () => {
+    menuBtn.classList.remove("active");
+    navMenu.classList.remove("active");
+  });
 });
 
 function sendWhatsApp(event) {
@@ -10,9 +18,9 @@ function sendWhatsApp(event) {
 
   const phoneNumber = "33647821390";
 
-  const name = document.getElementById("name").value;
+  const name = document.getElementById("name").value.trim();
   const service = document.getElementById("service").value;
-  const message = document.getElementById("message").value;
+  const message = document.getElementById("message").value.trim();
 
   const text = `Bonjour Be Glorieux, je souhaite prendre rendez-vous.
 
@@ -21,28 +29,24 @@ Prestation : ${service}
 Message : ${message}`;
 
   const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
-
   window.open(url, "_blank");
 }
 
-/* Animation au scroll */
-const animatedElements = document.querySelectorAll(
-  ".feature-card, .service-card, .price-card, .gallery-item, .review-card, .appointment, .contact-card"
-);
+const revealElements = document.querySelectorAll(".reveal");
 
 const observer = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
+  (entries) => {
+    entries.forEach((entry, index) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("show");
+        setTimeout(() => {
+          entry.target.classList.add("show");
+        }, index * 80);
       }
     });
   },
   {
-    threshold: 0.15
+    threshold: 0.12,
   }
 );
 
-animatedElements.forEach(element => {
-  observer.observe(element);
-});
+revealElements.forEach((element) => observer.observe(element));
