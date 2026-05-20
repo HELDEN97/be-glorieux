@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://helden97.github.io/be-glorieux//sitemap.xml
