@@ -22,7 +22,7 @@ function sendWhatsApp(event) {
   const service = document.getElementById("service").value;
   const message = document.getElementById("message").value.trim();
 
-  const text = `Bonjour Be Glorieux, je souhaite prendre rendez-vous.
+  const text = `Bonjour Be.glorious, je souhaite prendre rendez-vous.
 
 Prénom : ${name}
 Prestation : ${service}
